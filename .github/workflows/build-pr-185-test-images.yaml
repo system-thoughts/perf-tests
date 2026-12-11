@@ -67,6 +67,7 @@ jobs:
             if [ "$IMAGE_NAME" = proxy-bench-tools ]; then
               docker run --rm --platform "$platform" "$image" | grep -F 'seed-cache'
             else
-              docker run --rm --platform "$platform" --env MODE=fixed-pool "$image" --help | grep -F 'worker [flags] SCRIPT'
+              docker run --rm --platform "$platform" --entrypoint dfbench "$image" fixed-pool worker --help | grep -F 'worker [flags] SCRIPT'
+              docker run --rm --platform "$platform" --entrypoint k6 "$image" version
             fi
           done
